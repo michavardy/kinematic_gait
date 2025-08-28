@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mujoco model="cube_slide">
+    <!-- World body: Everything exists under the world body -->
+    <worldbody>
+        <!-- Define the inclined slide (box geometry with a tilt) -->
+        <body name="slide_body" pos="0 0 0">
+            <!-- The slide itself, rotated to create an incline -->
+            <geom name="slide" type="box" size="1 1 0.05" friction="0.5 0.5 0.1" rgba="0.8 0.8 0.8 1" euler="25 0 0"/>
+        </body>
+        
+        <!-- Define the cube -->
+        <body name="cube" pos="-0.8 0 0.2">
+            <!-- The cube itself -->
+            <geom name="cube_geom" type="box" size="0.1 0.1 0.1" mass="1" friction="0.5 0.5 0.1" rgba="0.2 0.2 0.8 1"/>
+            <!-- Attach a joint to the cube to control its movement -->
+            <joint name="cube_joint" type="free" />
+        </body>
+    </worldbody>
+
+    <!-- Set gravity in the world -->
+    <option gravity="0 0 -9.81" />
+</mujoco>

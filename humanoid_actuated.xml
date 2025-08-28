@@ -1,0 +1,72 @@
+<mujoco model="simple_humanoid">
+  <compiler angle="degree" coordinate="local"/>
+  <option gravity="0 0 -9.81"/>
+
+  <default>
+    <joint limited="true" damping="1"/>
+    <geom type="capsule" rgba="0.8 0.6 0.4 1" friction="1 0.5 0.5"/>
+    <motor ctrlrange="-1.0 1.0" ctrllimited="true" gear="100"/>
+  </default>
+
+  <worldbody>
+    <!-- Pelvis -->
+    <body name="pelvis" pos="0 0 0.9">
+      <joint name="rootx" type="slide" axis="1 0 0" />
+      <joint name="rooty" type="slide" axis="0 1 0"/>
+      <joint name="rootz" type="slide" axis="0 0 1"/>
+      <joint name="rootyaw" type="hinge" axis="0 0 1"/>
+      <joint name="rootpitch" type="hinge" axis="0 1 0"/>
+      <joint name="rootroll" type="hinge" axis="1 0 0"/>
+      <geom size="0.1" fromto="0 0 0 0 0 0.2"/>
+
+      <!-- Torso -->
+      <body name="torso" pos="0 0 0.2">
+        <joint name="abdomen_y" type="hinge" axis="0 1 0"/>
+        <geom size="0.08" fromto="0 0 0 0 0 0.3"/>
+      </body>
+
+      <!-- Right Leg -->
+      <body name="right_thigh" pos="0 -0.05 0">
+        <joint name="hip_y_right" type="hinge" axis="0 1 0"/>
+        <geom size="0.05" fromto="0 0 0 0 0 -0.3"/>
+        <body name="right_shin" pos="0 0 -0.3">
+          <joint name="knee_right" type="hinge" axis="0 1 0"/>
+          <geom size="0.04" fromto="0 0 0 0 0 -0.3"/>
+          <body name="right_foot" pos="0 0 -0.3">
+            <joint name="ankle_y_right" type="hinge" axis="0 1 0"/>
+            <geom size="0.05" fromto="0 0 0 0.1 0 0"/>
+          </body>
+        </body>
+      </body>
+
+      <!-- Left Leg -->
+      <body name="left_thigh" pos="0 0.05 0">
+        <joint name="hip_y_left" type="hinge" axis="0 1 0"/>
+        <geom size="0.05" fromto="0 0 0 0 0 -0.3"/>
+        <body name="left_shin" pos="0 0 -0.3">
+          <joint name="knee_left" type="hinge" axis="0 1 0"/>
+          <geom size="0.04" fromto="0 0 0 0 0 -0.3"/>
+          <body name="left_foot" pos="0 0 -0.3">
+            <joint name="ankle_y_left" type="hinge" axis="0 1 0"/>
+            <geom size="0.05" fromto="0 0 0 0.1 0 0"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- Right Leg -->
+    <motor joint="hip_y_right"/>
+    <motor joint="knee_right"/>
+    <motor joint="ankle_y_right"/>
+
+    <!-- Left Leg -->
+    <motor joint="hip_y_left"/>
+    <motor joint="knee_left"/>
+    <motor joint="ankle_y_left"/>
+
+    <!-- Torso -->
+    <motor joint="abdomen_y"/>
+  </actuator>
+</mujoco>
